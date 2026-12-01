@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hidratación diaria estimada</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="barra">
+      <div>
+        <h1>Hidratación diaria</h1>
+        <p>Calcula cuánta agua te conviene beber al día</p>
+      </div>
+      <nav class="navegacion" aria-label="Principal">
+        <a class="enlace" href="index.html" aria-current="page">Calculadora</a>
+        <a class="enlace" href="diseno.html">Diseño</a>
+        <button type="button" class="modo" id="modo" aria-pressed="false">Modo oscuro</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="envoltura">
+
+    <!-- Paso 1: identidad -->
+    <section class="panel" id="panelidentidad" aria-labelledby="tituloidentidad">
+      <h2 id="tituloidentidad">Empecemos por ti</h2>
+      <form class="formulario" id="formularioidentidad" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej: Jesús" autocomplete="given-name">
+          <span class="aviso" id="avisonombre" aria-live="polite"></span>
+        </div>
+
+        <div class="campo oculto" id="bloqueapellido">
+          <label for="apellido">Apellido</label>
+          <input type="text" id="apellido" name="apellido" placeholder="Ej: Ndong" autocomplete="family-name">
+          <span class="aviso" id="avisoapellido" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" class="boton oculto" id="botonsaludo">Continuar</button>
+      </form>
+    </section>
+
+    <!-- Paso 2: calculadora (se muestra tras el saludo) -->
+    <section class="panel oculto" id="paso" aria-labelledby="saludo">
+      <h2 class="saludo" id="saludo"></h2>
+
+      <div class="calculo">
+        <form class="formulario" id="formularioagua" novalidate>
+          <div class="pareja">
+            <div class="campo">
+              <label for="peso">Peso (kg)</label>
+              <input type="number" id="peso" name="peso" step="0.1" min="1" max="500" placeholder="Ej: 70">
+              <span class="aviso" id="avisopeso" aria-live="polite"></span>
+            </div>
+            <div class="campo">
+              <label for="ejercicio">Ejercicio (min/día)</label>
+              <input type="number" id="ejercicio" name="ejercicio" step="1" min="0" max="600" placeholder="Ej: 30">
+              <span class="aviso" id="avisoejercicio" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="clima">Clima donde vives</label>
+            <select id="clima" name="clima"></select>
+          </div>
+
+          <button type="submit" class="boton">Calcular agua</button>
+        </form>
+
+        <!-- Vaso que se llena con el resultado -->
+        <figure class="vasofigura">
+          <div class="vaso" aria-hidden="true">
+            <div class="agua" id="agua"></div>
+          </div>
+          <figcaption class="salida" id="salida" aria-live="polite">Consumo sugerido: -- litros/día</figcaption>
+        </figure>
+      </div>
+
+      <div class="bloquehistorial">
+        <div class="cabecerahistorial">
+          <h3>Tus últimos cálculos</h3>
+          <button type="button" class="boton secundario" id="borrarhistorial">Borrar historial</button>
+        </div>
+        <ul class="historial" id="historial"></ul>
+      </div>
+    </section>
+
+
+  </main>
+
+  <footer class="pie">
+    <p>Nota: Te ayudamos a tener una vida saludable.</p>
+  </footer>
+
+</body>
+</html>

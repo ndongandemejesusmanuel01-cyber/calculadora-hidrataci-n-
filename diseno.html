@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documento de diseño — Hidratación diaria</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="barra">
+      <div>
+        <h1>Documento de diseño</h1>
+        <p>UD8 · Diseño de Interfaces Web</p>
+      </div>
+      <nav class="navegacion" aria-label="Principal">
+        <a class="enlace" href="index.html">Calculadora</a>
+        <a class="enlace" href="diseno.html" aria-current="page">Diseño</a>
+        <button type="button" class="modo" id="modo" aria-pressed="false">Modo oscuro</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="envoltura documento">
+
+    <section class="panel">
+      <h2>1. Idea del proyecto</h2>
+      <p>Calculadora de hidratación diaria estimada. La persona escribe su nombre, y la web le saluda y calcula los litros de agua que le convienen según su peso, su ejercicio y el clima. Va dirigida a gente que hace deporte o que simplemente quiere cuidar sus hábitos.</p>
+    </section>
+
+    <section class="panel">
+      <h2>2. Decisiones de diseño</h2>
+      <ul>
+        <li><strong>Paleta:</strong> azul abisal (#0c2a3a) para el texto, azul agua (#0e7c9b) como color principal, espuma (#d9f0f5) para fondos suaves y coral (#d9482f) solo para errores.</li>
+        <li><strong>Tipografías:</strong> Georgia para los títulos (aporta carácter) y la fuente del sistema para el resto, así no se descarga nada.</li>
+        <li><strong>Elemento protagonista:</strong> un vaso que se llena según el resultado. Es lo único que se anima de forma destacada.</li>
+        <li><strong>Estructura:</strong> mobile first, una columna en móvil y dos a partir de 700 px. Modo oscuro con variables CSS.</li>
+        <li><strong>Wireframes:</strong> añade aquí tus capturas o bocetos de móvil y escritorio (marcando lo dinámico: apellido, paso 2, vaso, historial).</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>3. Funcionalidades de JavaScript</h2>
+      <div class="tablacontenedor">
+        <table>
+          <thead>
+            <tr><th>Funcionalidad</th><th>Evento</th><th>Funciones</th><th>Qué cambia en la página</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mostrar apellido</td><td>input</td><td>mostrarApellido()</td><td>Se alternan las clases .oculto y .visible del apellido y del botón.</td></tr>
+            <tr><td>Saludo y paso 2</td><td>submit</td><td>validarFormulario(), marcarCampo()</td><td>Aparece "Hola nombre apellido" y la calculadora, con la clase .visible.</td></tr>
+            <tr><td>Calcular agua</td><td>submit</td><td>validarFormulario(), calcularAgua()</td><td>Texto del resultado y altura del vaso mediante --nivel.</td></tr>
+            <tr><td>Historial</td><td>submit / click</td><td>pintarHistorial(), almacen.guardar()</td><td>Se generan los &lt;li&gt; con createElement y se guardan en localStorage.</td></tr>
+            <tr><td>Modo oscuro</td><td>click</td><td>aplicarModo()</td><td>Clase .oscuro en el body, aria-pressed y preferencia en localStorage.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>4. Problemas encontrados</h2>
+      <ul>
+        <li>El resultado no aparecía porque leía el valor como texto y no como número. Lo resolví con Number() y leyendo min y max de los atributos del input.</li>
+        <li>La animación del resultado solo funcionaba la primera vez. Hay que quitar la clase, forzar un reflow (offsetWidth) y volver a ponerla.</li>
+        <li>Error en consola al abrir diseno.html porque main.js buscaba elementos que no existen en esa página. Lo resolví comprobando que el formulario existe antes de configurarlo.</li>
+        <li>El campo apellido se veía desde el principio: la regla .campo (display: flex) pisaba a .oculto por ir después. Lo resolví con el selector .campo.oculto, que tiene más especificidad.</li>
+      </ul>
+      <p class="nota">Sustituye estos puntos por los problemas reales que te salgan a ti.</p>
+    </section>
+
+    <section class="panel">
+      <h2>5. Versión 2</h2>
+      <ul>
+        <li>Recordatorios para beber agua a lo largo del día.</li>
+        <li>Registro de los vasos bebidos y barra de progreso diaria.</li>
+        <li>Gráfica semanal con el historial.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p>Proyecto de la UD8 -- HTML, CSS y JavaScript.</p>
+  </footer>
+
+</body>
+</html>

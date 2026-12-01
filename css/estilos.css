@@ -1,0 +1,277 @@
+/* ==========================================================
+   HIDRATACIÓN DIARIA — estilos (mobile first)
+   Los estados que activa JavaScript están definidos como clases:
+   .oscuro, .oculto, .visible, .invalido, .actualizada
+   ========================================================== */
+
+:root {
+  --fondo: #eef6f8;
+  --superficie: #ffffff;
+  --tinta: #0c2a3a;
+  --tenue: #53707e;
+  --agua: #0e7c9b;
+  --aguaoscura: #0a6178;
+  --espuma: #d9f0f5;
+  --borde: #c9dde4;
+  --error: #d9482f;
+  --fondoerror: #fdeeea;
+  --redondeo: 12px;
+}
+
+body.oscuro {
+  --fondo: #08202c;
+  --superficie: #0f3043;
+  --tinta: #e6f3f7;
+  --tenue: #9bb8c4;
+  --agua: #3ec1e0;
+  --aguaoscura: #2aa5c2;
+  --espuma: #123d52;
+  --borde: #1f4b61;
+  --error: #ff8a73;
+  --fondoerror: #3a1b16;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--fondo);
+  color: var(--tinta);
+  line-height: 1.55;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+
+:focus-visible { outline: 3px solid var(--agua); outline-offset: 2px; }
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  background-color: var(--agua);
+  color: #ffffff;
+  padding: 1.5rem 1rem;
+  margin-bottom: 1.5rem;
+}
+body.oscuro .cabecera { background-color: #0a4a61; }
+
+.barra {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.cabecera h1 { font-size: 1.7rem; line-height: 1.2; }
+.cabecera p { font-size: 0.95rem; opacity: 0.92; }
+
+.navegacion { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+
+.enlace {
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #0a6178;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+.enlace:hover { background-color: var(--espuma); }
+.enlace[aria-current="page"] { box-shadow: inset 0 -3px 0 #0e7c9b; }
+
+.modo {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.modo:hover { background-color: rgba(255, 255, 255, 0.28); }
+
+/* ---------- Contenedores ---------- */
+.envoltura {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.panel {
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--redondeo);
+  padding: 1.25rem;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.panel h2 { font-size: 1.3rem; margin-bottom: 1rem; }
+.panel h3 { font-size: 1.05rem; }
+
+.oculto,
+.campo.oculto { display: none; } /* .campo.oculto gana en especificidad a .campo */
+
+/* Estado: el elemento aparece con una entrada suave (lo añade JavaScript) */
+.visible { animation: entrar 0.45s ease backwards; }
+
+.saludo { color: var(--agua); }
+
+/* ---------- Formularios ---------- */
+.formulario { display: flex; flex-direction: column; gap: 0.9rem; max-width: 460px; }
+
+.pareja { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+
+.campo { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.campo label { font-size: 0.88rem; font-weight: 600; }
+
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  font-size: 1rem;
+  color: var(--tinta);
+  background-color: var(--superficie);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.campo input:focus,
+.campo select:focus { outline: none; border-color: var(--agua); box-shadow: 0 0 0 3px var(--espuma); }
+
+/* Estado: campo con error (con un pequeño temblor) */
+.campo input.invalido {
+  border-color: var(--error);
+  background-color: var(--fondoerror);
+  animation: temblor 0.35s ease;
+}
+.aviso { font-size: 0.8rem; color: var(--error); min-height: 1.1rem; }
+
+.boton {
+  padding: 0.75rem 1rem;
+  background-color: var(--agua);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.12s ease;
+}
+body.oscuro .boton { color: #06222e; }
+.boton:hover { background-color: var(--aguaoscura); }
+.boton:active { transform: scale(0.97); }
+
+.boton.secundario {
+  background-color: transparent;
+  color: var(--agua);
+  border: 1px solid var(--agua);
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+}
+.boton.secundario:hover { background-color: var(--espuma); }
+
+/* ---------- Calculadora + vaso ---------- */
+.calculo { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.vasofigura { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+
+.vaso {
+  position: relative;
+  width: 110px;
+  height: 190px;
+  border: 3px solid var(--agua);
+  border-top: none;
+  border-radius: 0 0 28px 28px;
+  overflow: hidden;
+  background-color: var(--espuma);
+}
+
+.agua {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--nivel, 0) * 1%);
+  background-color: var(--agua);
+  transition: height 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Ola superior: solo se mueve cuando el vaso tiene agua (.lleno) */
+.agua::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -50%;
+  width: 200%;
+  height: 20px;
+  background-color: var(--agua);
+  border-radius: 45%;
+  opacity: 0;
+}
+.agua.lleno::before { opacity: 1; animation: ola 3s linear infinite; }
+
+.salida {
+  padding: 0.8rem 1rem;
+  background-color: var(--espuma);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  font-weight: 700;
+  color: var(--agua);
+  text-align: center;
+}
+/* Estado: resultado recién calculado */
+.salida.actualizada { animation: pulso 0.6s ease; }
+
+/* ---------- Historial ---------- */
+.bloquehistorial { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--borde); }
+.cabecerahistorial { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
+
+.historial { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.historial li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--agua);
+  background-color: var(--fondo);
+  border-radius: 0 6px 6px 0;
+  font-size: 0.9rem;
+  animation: deslizar 0.4s ease both;
+}
+.historial .vacio { border-left-color: var(--borde); color: var(--tenue); }
+
+/* ---------- Documento de diseño ---------- */
+.documento ul { padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.documento .nota { margin-top: 0.75rem; font-size: 0.85rem; color: var(--tenue); }
+.tablacontenedor { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 560px; }
+th, td { padding: 0.6rem; text-align: left; border-bottom: 1px solid var(--borde); vertical-align: top; }
+th { color: var(--agua); }
+
+.pie { text-align: center; padding: 2rem 1rem; margin-top: 1.5rem; font-size: 0.85rem; color: var(--tenue); }
+
+/* ---------- Animaciones ---------- */
+@keyframes entrar { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes deslizar { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes temblor { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes pulso { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes ola { from { transform: translateX(0); } to { transform: translateX(25%); } }
+
+/* ---------- Pantallas grandes ---------- */
+@media (min-width: 700px) {
+  .barra { flex-direction: row; align-items: center; justify-content: space-between; }
+  .cabecera h1 { font-size: 2rem; }
+  .panel { padding: 1.75rem; }
+  .pareja { grid-template-columns: 1fr 1fr; }
+  .calculo { flex-direction: row; align-items: center; justify-content: space-between; }
+  .calculo .formulario { flex: 1; }
+  .vasofigura { flex: 0 0 240px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
