@@ -10,7 +10,7 @@
  
 ### [🌐 Ver la web en directo](https://ndongandemejesusmanuel01-cyber.github.io/calculadora-hidrataci-n-/)
  
-<img src="capturas/captura.png" alt="Captura de la calculadora de hidratación" width="720">
+<img src="capturas/Captura de pantalla 2026-12-01 183425.png" alt="Captura de la calculadora de hidratación" width="720">
 </div>
 ---
  
